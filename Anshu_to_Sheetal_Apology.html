@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Sheetal ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    font-family: "Segoe UI", sans-serif; overflow:hidden;
+    background:linear-gradient(135deg,#fff1f5,#ffe4ec);
+    color:#4b2732;
+  }
+  .card{
+    width:min(90%,430px); padding:38px 28px; text-align:center;
+    background:rgba(255,255,255,.88); border-radius:28px;
+    box-shadow:0 18px 50px rgba(170,70,100,.18); position:relative; z-index:2;
+  }
+  .heart{font-size:55px; animation:beat 1.2s infinite}
+  @keyframes beat{50%{transform:scale(1.12)}}
+  h1{margin:12px 0 8px;font-size:32px;color:#c94f73}
+  h2{margin:0 0 20px;font-size:20px;font-weight:500}
+  p{font-size:17px;line-height:1.7;margin:12px 0}
+  .signature{margin-top:24px;font-weight:600;color:#b84368}
+  button{
+    border:0; padding:14px 25px; border-radius:999px; cursor:pointer;
+    background:#d85b7c;color:white;font-size:16px;font-weight:600;
+    box-shadow:0 8px 20px rgba(216,91,124,.25); transition:.2s;
+  }
+  button:hover{transform:translateY(-2px)}
+  #surprise{display:none;margin-top:22px;padding:18px;border-radius:18px;background:#fff0f4}
+  .heart-float{
+    position:absolute; bottom:-30px; font-size:20px; opacity:.65;
+    animation:float 6s linear infinite;
+  }
+  @keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">❤️</div>
+  <h1>I'm Sorry, Sheetal</h1>
+  <h2>From Anshu 🥺</h2>
+  <p>
+    I’m really sorry for being rude to you.
+    <br>
+    I know I shouldn’t have talked to you like that.
+  </p>
+  <p>
+    You didn’t deserve those words, and I truly regret the way I behaved.
+    I’ll try to be more careful with my words and my attitude.
+  </p>
+  <p><strong>I hope you can forgive me. ❤️</strong></p>
+
+  <button onclick="forgive()">Forgive me? 🥺</button>
+
+  <div id="surprise">
+    <div style="font-size:32px">🫶💗✨</div>
+    <p><strong>Thank you, Sheetal.</strong></p>
+    <p>Your forgiveness would mean a lot to me. I promise to do better.</p>
+    <div style="font-size:14px;margin-top:12px">— Anshu Kumar</div>
+  </div>
+</div>
+
+<script>
+function forgive(){
+  document.getElementById("surprise").style.display="block";
+  for(let i=0;i<18;i++){
+    const h=document.createElement("div");
+    h.className="heart-float";
+    h.textContent=["❤️","💗","💕","🫶"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDelay=Math.random()*1.5+"s";
+    h.style.fontSize=(16+Math.random()*18)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6500);
+  }
+}
+</script>
+</body>
+</html>
